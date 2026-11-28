@@ -1,35 +1,35 @@
-# Policy di Sicurezza e Privacy — Cadence Counter
+# Security & Privacy Policy — Cadence Counter
 
-## Architettura Privacy-First
+## Local-First Privacy Architecture
 
-Cadence Counter è progettato per funzionare **interamente in locale** sul dispositivo dell'utente:
+Cadence Counter is engineered to run **100% locally** on your device:
 
-- **Zero telemetria e zero cloud**: nessun contatore, nota o preferenza viene inviato a server esterni o servizi di analisi.
-- **Backup cifrato localmente**: i file di esportazione `.cadence.json` vengono cifrati sul dispositivo tramite Web Crypto API con **AES-256-GCM**, sale e IV casuali univoci ad ogni esportazione, AAD autenticato (`cadence-counter:v2`) e derivazione chiave **PBKDF2-SHA256** (210.000 iterazioni).
-- **Validazione rigorosa dei dati**: i file di backup e i salvataggi locali applicano limiti massimi di dimensione (2 MB), numero massimo di contatori (500), limiti su lunghezze e valori numerici, deduplicazione degli ID e rifiuto immediato in caso di manomissione o schema non valido.
-- **Hardening Android (Capacitor)**:
-  - `android:allowBackup="false"` per evitare copie automatiche non cifrate su cloud.
-  - `android:usesCleartextTraffic="false"` e `allowMixedContent: false`.
-  - Minificazione R8 e riduzione risorse abilitate sulle build di rilascio, con firma gestita solo tramite segreti temporanei in CI (mai salvati nel repository).
+- **Zero telemetry & zero cloud**: no counters, notes, or preferences are ever transmitted to external servers or analytics services.
+- **Client-side encrypted backups**: exported `.cadence.json` archives are encrypted on-device via the Web Crypto API using **AES-256-GCM**, unique random salt and IV per export, authenticated AAD (`cadence-counter:v2`), and **PBKDF2-SHA256** key derivation (210,000 iterations).
+- **Strict input & schema validation**: backups and local storage enforce hard size limits (2 MB), maximum counter counts (500), string and numeric bounds, ID deduplication, and immediate rejection on tampering or malformed schemas.
+- **Android Hardening (Capacitor)**:
+  - `android:allowBackup="false"` to prevent unencrypted cloud backups.
+  - `android:usesCleartextTraffic="false"` and `allowMixedContent: false`.
+  - R8 minification and resource shrinking enabled for release builds, with signing credentials isolated in ephemeral CI runner storage (never committed).
 
 ---
 
-## Versioni Supportate
+## Supported Versions
 
-| Versione | Supportata |
+| Version | Supported |
 | --- | --- |
-| `1.x` | Sì |
+| `1.x` | Yes |
 
 ---
 
-## Segnalare una Vulnerabilità
+## Reporting a Vulnerability
 
-Se individui una potenziale vulnerabilità di sicurezza, **non aprire una Issue pubblica**.
+If you discover a potential security issue, **please do not open a public issue**.
 
-1. Utilizza la funzione **Security → Report a vulnerability** (GitHub Private Vulnerability Reporting) del repository, se abilitata.
-2. In alternativa, contatta privatamente il manutentore descrivendo:
-   - Piattaforma coinvolta (Web, PWA o Android Capacitor) e versione.
-   - Passi chiari per riprodurre il problema.
-   - Impatto stimato ed eventuale proposta di correzione.
+1. Use GitHub **Security → Report a vulnerability** (Private Vulnerability Reporting) when enabled.
+2. Otherwise, contact the maintainer privately with:
+   - Affected platform (Web, PWA, or Android Capacitor) and version.
+   - Clear reproduction steps.
+   - Estimated impact and any suggested remediation.
 
-Risponderemo nel più breve tempo possibile per confermare la ricezione e coordinare la risoluzione.
+We will acknowledge receipt promptly and coordinate a fix.

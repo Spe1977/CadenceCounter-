@@ -1,21 +1,21 @@
-## Descrizione
+## Summary
 
-Descrivi brevemente le modifiche introdotte e il problema risolto.
+Briefly describe the changes and the problem solved.
 
-## Tipo di Modifica
+## Type of Change
 
-- [ ] Correzione bug (non-breaking)
-- [ ] Nuova funzionalità (non-breaking)
-- [ ] Miglioramento UI/UX o accessibilità
-- [ ] Aggiornamento Android / Capacitor / CI
-- [ ] Documentazione o test
+- [ ] Bug fix (non-breaking)
+- [ ] New feature (non-breaking)
+- [ ] UI/UX or accessibility improvement
+- [ ] Android / Capacitor / CI update
+- [ ] Documentation or tests
 
-## Checklist di Verifica
+## Verification Checklist
 
-- [ ] `npm run lint` completato senza errori
-- [ ] `npm test` completato con tutti i test superati
-- [ ] `npm run build` (Web + PWA) completato senza errori
-- [ ] `npm run cap:sync` eseguito se sono stati modificati file web o plugin nativi
-- [ ] Interfaccia verificata in **Dark High-Tech** e **Light Kinetic**
-- [ ] Nuove stringhe UI tradotte sia in **Italiano (`it`)** sia in **Inglese (`en`)**
-- [ ] Nessun segreto, keystore o file temporaneo incluso nel commit
+- [ ] `npm run lint` passes with zero errors
+- [ ] `npm test` passes all automated tests
+- [ ] `npm run build` (Web + PWA) succeeds
+- [ ] `npm run cap:sync` run if web assets or native plugins changed
+- [ ] UI verified in both **Dark High-Tech** and **Light Kinetic** themes
+- [ ] New UI strings localized in both **English (`en`)** and **Italian (`it`)**
+- [ ] No secrets, keystores, or temporary artifacts included in commit

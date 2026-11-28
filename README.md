@@ -1,137 +1,150 @@
 # Cadence Counter
 
-**Cadence Counter** è un'app **local-first** di precisione per il conteggio e il tracciamento delle abitudini quotidiane, disponibile come **Web App**, **Progressive Web App (PWA)** installabile offline e **app nativa Android** tramite **Capacitor 8**.
+**English** | [Italiano](./README_IT.md)
 
-Progettata con estetica *Architectural Tech Minimalism*, offre due temi completi (**Dark High-Tech** e **Light Kinetic**), 8 colori personalizzabili ad alto contrasto, supporto bilingue **Italiano / Inglese** e un sistema di **backup locale cifrato AES-256-GCM** senza alcuna telemetria o dipendenza cloud.
+**Cadence Counter** is a precision, **100% local-first** counter and habit cadence tracker built for **Web**, installable offline **PWA**, and native **Android (Capacitor 8)**.
 
----
-
-## Funzionalità Principali
-
-- **Contatori compatti ad alta leggibilità**: schede ottimizzate con categoria impilata sopra le cifre tabellari, barra di avanzamento GPU-accelerata (`scaleX`), obiettivo giornaliero opzionale, unità di misura e note personalizzate.
-- **8 colori personalizzabili dual-theme**: *Ciano*, *Smeraldo*, *Blu*, *Viola*, *Ambra*, *Arancione*, *Rosa* e *Magenta*, calibrati per mantenere elevata leggibilità sia in tema scuro sia in tema chiaro, con suggerimento automatico per categoria.
-- **Controllo rapido e flessibile**:
-  - Modalità passo singolo (`+1`, `+5`, `+10`) oppure griglia multi-incremento (`+1 / +5 / +10`).
-  - **Gesture Swipe** orizzontali direttamente sulle schede per incrementare/decrementare rapidamente.
-  - **Tasti Volume Fisici**: su Android nativo (Capacitor) intercetta i tasti Volume Su/Giù tramite plugin nativo dedicato `CadenceVolumeKeysPlugin` senza modificare il volume di sistema; su browser supporta i tasti freccia `↑/↓` e `+/-`.
-  - **Feedback aptico** nativo (`@capacitor/haptics`) con fallback web (`navigator.vibrate`).
-- **Filtri, ordinamento e modalità Standby**: filtro per categoria, filtro *Solo incompleti*, ordinamento ciclico (*Manuale*, *Progresso*, *Nome*, *Valore*) e vista *Standby* con preset rapidi quando non sono presenti contatori.
-- **PWA offline completa**: Service Worker generato con Workbox (`vite-plugin-pwa`), cache offline delle risorse, banner di stato offline e pulsante di installazione integrato nell'intestazione.
-- **Privacy 100% locale e backup cifrato**:
-  - Tutti i dati restano sul dispositivo (`localStorage` / `sessionStorage`), zero tracciamento, zero server esterni.
-  - Esportazione e ripristino di archivi `.cadence.json` cifrati localmente con **AES-256-GCM** e derivazione chiave **PBKDF2-SHA256** (210.000 iterazioni) protetti da password utente.
-- **Bilingue IT / EN**: cambio lingua istantaneo con aggiornamento di interfaccia, etichette di accessibilità e notifiche.
+Designed around an *Architectural Tech Minimalism* aesthetic, it features dual high-contrast themes (**Dark High-Tech** and **Light Kinetic**), 8 customizable dual-theme accent colors, instant **English / Italian** localization, physical hardware volume key support on Android, swipe gestures, and an **AES-256-GCM encrypted local backup vault** with zero cloud tracking.
 
 ---
 
-## Stack Tecnologico
+## Screenshots
 
-| Area | Tecnologie |
+| System Standby — Dark High-Tech (EN) | System Standby — Light Kinetic (IT) | Settings & Encrypted Vault (EN) |
+| :---: | :---: | :---: |
+| <img src="./docs/screenshots/standby-dark.jpg" alt="Cadence Counter Standby view in Dark High-Tech theme" width="240" /> | <img src="./docs/screenshots/standby-light.jpg" alt="Cadence Counter Standby view in Light Kinetic theme" width="240" /> | <img src="./docs/screenshots/settings-dark.jpg" alt="Cadence Counter Settings and Encrypted Local Vault in Dark High-Tech theme" width="240" /> |
+
+---
+
+## Key Features
+
+- **Compact, high-legibility counter cards**: streamlined layout with category badge stacked above tabular digits, GPU-accelerated progress bar (`scaleX`), optional daily goal, custom unit, and subtitle notes.
+- **8 dual-theme custom accent colors**: *Cyan*, *Emerald*, *Blue*, *Purple*, *Amber*, *Orange*, *Rose*, and *Magenta*, tuned for crisp contrast in both dark and light modes with automatic category defaults.
+- **Fast, tactile input methods**:
+  - Single-step mode (`+1`, `+5`, `+10`) or multi-step grid (`+1 / +5 / +10`).
+  - **Horizontal Swipe Gestures** directly on cards for fluid counting.
+  - **Hardware Volume Keys**: on native Android (Capacitor), intercepts physical Volume Up/Down presses via the custom `CadenceVolumeKeysPlugin` without altering system media volume; on desktop browsers, supports `↑/↓` arrow keys and `+/-`.
+  - **Haptic Feedback**: native Android haptics (`@capacitor/haptics`) with automatic web fallback (`navigator.vibrate`).
+- **Filters, sorting & Standby mode**: category filter chips, *Incomplete only* toggle, cyclic sorting (*Manual*, *Progress*, *Name*, *Value*), and a *System Standby* view with one-tap presets when no counters are active.
+- **Offline-ready PWA**: Workbox Service Worker (`vite-plugin-pwa`), precached static assets, live offline indicator banner, and header install button.
+- **100% local privacy & encrypted backups**:
+  - All data stays strictly on your device (`localStorage` / `sessionStorage`) — zero telemetry, zero external servers.
+  - Export and restore `.cadence.json` archives encrypted locally with **AES-256-GCM** and **PBKDF2-SHA256** (210,000 iterations) using your own password.
+- **Bilingual EN / IT**: instant live language switching for all labels, accessibility descriptions, and feedback toasts.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
 | --- | --- |
 | Frontend | React 19, TypeScript, Vite 8, Tailwind CSS 4, Lucide Icons |
 | PWA | `vite-plugin-pwa` (Workbox Service Worker + Web App Manifest) |
-| Native Android | Capacitor 8 (`@capacitor/android`, `@capacitor/app`, `@capacitor/haptics`, `@capacitor/status-bar`) + plugin nativo Java `CadenceVolumeKeysPlugin` |
-| Sicurezza & Crypto | Web Crypto API (`AES-GCM` 256-bit + `PBKDF2-SHA256`), Android `allowBackup=false`, `usesCleartextTraffic=false`, R8 minification |
-| Testing | Node.js Test Runner (`node:test`) + Testing Library (`@testing-library/react`) + `happy-dom` (61 test automatici) |
+| Native Android | Capacitor 8 (`@capacitor/android`, `@capacitor/app`, `@capacitor/haptics`, `@capacitor/status-bar`) + custom Java plugin `CadenceVolumeKeysPlugin` |
+| Security & Crypto | Web Crypto API (`AES-GCM` 256-bit + `PBKDF2-SHA256`), Android `allowBackup=false`, `usesCleartextTraffic=false`, R8 minification |
+| Testing | Node.js Test Runner (`node:test`) + Testing Library (`@testing-library/react`) + `happy-dom` (61 automated tests) |
 
 ---
 
-## Avvio Rapido in Locale
+## Quick Start
 
-### Prerequisiti
-- **Node.js 22+** (e `npm`)
-- Per compilare l'app Android: **JDK 21** e **Android Studio** con Android SDK 36
+### Prerequisites
+- **Node.js 22+** (with `npm`)
+- For Android builds: **JDK 21** and **Android Studio** with Android SDK 36
 
-### Installazione e sviluppo Web / PWA
+### Local Web & PWA Development
 
 ```bash
-# 1. Clona il repository
-git clone https://github.com/<tuo-utente>/cadence-counter.git
+# 1. Clone the repository
+git clone https://github.com/<your-username>/cadence-counter.git
 cd cadence-counter
 
-# 2. Installa le dipendenze
+# 2. Install dependencies
 npm install
 
-# 3. Avvia il server di sviluppo (http://localhost:3000)
+# 3. Start the development server (http://localhost:3000)
 npm run dev
 ```
 
-Nessuna chiave API o file `.env` è necessario per eseguire l'applicazione in locale.
+No API keys or `.env` configuration are required to run Cadence Counter locally.
 
 ---
 
-## Script Disponibili
+## Available Scripts
 
-| Comando | Descrizione |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Avvia il server di sviluppo Vite sulla porta `3000` |
-| `npm run lint` | Esegue il controllo statico TypeScript (`tsc --noEmit`) |
-| `npm test` | Esegue l'intera suite di 61 test unitari, DOM e Capacitor |
-| `npm run build` | Genera la build di produzione Web + PWA in `dist/` |
-| `npm run preview` | Avvia l'anteprima locale della build di produzione |
-| `npm run cap:sync` | Compila `dist/` e sincronizza asset e plugin nel progetto `android/` |
-| `npm run cap:open` | Apre il progetto nativo in Android Studio |
-| `npm run cap:android` | Esegue build + sync Capacitor + apertura in Android Studio |
+| `npm run dev` | Start Vite dev server on port `3000` |
+| `npm run lint` | Run strict TypeScript type checking (`tsc --noEmit`) |
+| `npm test` | Run all 61 unit, DOM, PWA, and Capacitor native bridge tests |
+| `npm run build` | Build production Web + PWA bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run cap:sync` | Build `dist/` and sync web assets & plugins into `android/` |
+| `npm run cap:open` | Open the native Android project in Android Studio |
+| `npm run cap:android` | Build, sync Capacitor, and open Android Studio |
 
 ---
 
-## Build Android (Capacitor)
+## Android Build (Capacitor)
 
 ```bash
-# Compila il bundle web e sincronizza il progetto Android
+# Build web bundle and sync into the Android project
 npm run cap:sync
 
-# Apri il progetto Android in Android Studio per debug o emulatore
+# Open Android Studio to run on a physical device or emulator
 npm run cap:open
 ```
 
-Per compilare un APK di debug da terminale (richiede Android SDK configurato):
+To build a debug APK from the terminal (requires Android SDK configured):
 
 ```bash
 cd android
 ./gradlew assembleDebug
 ```
 
-Per la generazione del pacchetto firmato **Android App Bundle (`.aab`)** destinato a Google Play Console tramite GitHub Actions, consulta la guida dedicata in **[RELEASE.md](./RELEASE.md)**.
+For signed **Android App Bundle (`.aab`)** releases to Google Play Console via GitHub Actions, see **[RELEASE.md](./RELEASE.md)**.
 
 ---
 
-## Struttura del Progetto
+## Project Structure
 
 ```text
 cadence-counter/
 ├── .github/
-│   ├── ISSUE_TEMPLATE/         # Template segnalazione bug e proposte funzionalità
+│   ├── ISSUE_TEMPLATE/         # Bug report & feature request templates
 │   ├── pull_request_template.md
 │   └── workflows/
-│       └── android-ci.yml      # CI Web + Android + Release Play Store (.aab)
-├── android/                    # Progetto nativo Android generato da Capacitor 8
+│       └── android-ci.yml      # Web CI + Android CI + Play Store (.aab) release
+├── android/                    # Native Android project managed by Capacitor 8
 │   └── app/src/main/java/app/cadence/counter/
-│       ├── MainActivity.java           # Registrazione plugin + intercettazione tasti volume
-│       └── CadenceVolumeKeysPlugin.java # Bridge JS ↔ Android per tasti volume fisici
-├── public/                     # Icone PWA (192, 512, maskable, apple-touch-icon, SVG)
+│       ├── MainActivity.java           # Plugin registration + volume key interception
+│       └── CadenceVolumeKeysPlugin.java # JS ↔ Android bridge for physical volume keys
+├── docs/
+│   └── screenshots/            # App screenshots embedded in README
+├── public/                     # PWA icons (192, 512, maskable, apple-touch-icon, SVG)
 ├── src/
-│   ├── components/             # UI modulare (Header, CounterCard, CounterSheetModal, SettingsView, ...)
-│   ├── hooks/                  # Hook PWA installazione e stato connessione online/offline
-│   ├── test/                   # Suite di 61 test (logica, storage, colori, UI, native bridge)
-│   ├── types/                  # Modelli TypeScript immutabili
-│   └── utils/                  # Logica contatori, crittografia backup, colori, i18n, bridge nativo
-├── capacitor.config.ts         # Configurazione Capacitor (app.cadence.counter)
-├── vite.config.ts              # Configurazione Vite + Workbox PWA
+│   ├── components/             # Modular UI (Header, CounterCard, CounterSheetModal, SettingsView, ...)
+│   ├── hooks/                  # PWA install prompt & online/offline status hooks
+│   ├── test/                   # 61 automated tests (logic, storage, colors, UI, native bridge)
+│   ├── types/                  # Immutable TypeScript domain models
+│   └── utils/                  # Counter logic, AES-256-GCM backup, colors, i18n, native bridge
+├── capacitor.config.ts         # Capacitor configuration (app.cadence.counter)
+├── vite.config.ts              # Vite + Workbox PWA configuration
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
+├── README_IT.md
 ├── RELEASE.md
 └── SECURITY.md
 ```
 
 ---
 
-## Sicurezza e Privacy
+## Security & Privacy
 
-Cadence Counter non raccoglie dati personali e non trasmette informazioni verso server esterni. I dettagli su crittografia dei backup, protezione Android e segnalazione vulnerabilità sono descritti in **[SECURITY.md](./SECURITY.md)**.
+Cadence Counter collects zero telemetry and never transmits personal data to external servers. See **[SECURITY.md](./SECURITY.md)** for full details on backup cryptography, Android hardening, and vulnerability reporting.
 
 ---
 
-## Licenza
+## License
 
-Distribuito con licenza **MIT**. Consulta il file **[LICENSE](./LICENSE)** per i dettagli completi.
+Distributed under the **MIT License**. See **[LICENSE](./LICENSE)** for details.

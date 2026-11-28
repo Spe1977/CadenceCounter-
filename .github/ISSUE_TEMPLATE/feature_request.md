@@ -1,15 +1,15 @@
 ---
-name: Proposta Funzionalità
-about: Suggerisci una nuova funzionalità o un miglioramento per Cadence Counter
+name: Feature Request
+about: Suggest a new feature or enhancement for Cadence Counter
 title: "[Feature] "
 labels: enhancement
 ---
 
-## Obiettivo
-Descrivi il problema o l'esigenza che questa funzionalità risolverebbe.
+## Goal
+Describe the problem or need this feature would address.
 
-## Soluzione Proposta
-Spiega come immagini il funzionamento nell'interfaccia Web/PWA e/o Android.
+## Proposed Solution
+Explain how you envision it working on Web/PWA and/or Android.
 
-## Impatto su Privacy e Offline
-Conferma se la funzionalità mantiene l'approccio 100% local-first senza dipendenze cloud.
+## Privacy & Offline Impact
+Confirm whether the feature preserves the 100% local-first, zero-cloud design.

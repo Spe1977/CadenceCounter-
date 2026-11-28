@@ -1,40 +1,40 @@
-# Linee Guida per Contribuire a Cadence Counter
+# Contributing to Cadence Counter
 
-Grazie per il tuo interesse nel contribuire a **Cadence Counter**! Questa guida descrive il flusso consigliato per proporre correzioni, miglioramenti e nuove funzionalità.
+Thank you for your interest in contributing to **Cadence Counter**! This guide outlines the workflow and standards for submitting bug fixes, improvements, and new features.
 
 ---
 
-## Flusso di Lavoro
+## Development Workflow
 
-1. Esegui un fork del repository e crea un branch dedicato a partire da `main`:
+1. Fork the repository and create a branch from `main`:
    ```bash
-   git checkout -b feat/nome-funzionalita
+   git checkout -b feat/your-feature-name
    ```
-2. Installa le dipendenze e avvia l'ambiente locale:
+2. Install dependencies and launch the local dev server:
    ```bash
    npm install
    npm run dev
    ```
-3. Applica le modifiche mantenendo il codice modulare, tipizzato (TypeScript strict) e privo di stringhe hardcoded nell'interfaccia.
+3. Keep code modular, strictly typed in TypeScript, and free of hardcoded UI strings.
 
 ---
 
-## Verifiche Obbligatorie Prima della Pull Request
+## Required Checks Before Opening a Pull Request
 
-Prima di aprire una Pull Request, assicurati che tutti i controlli seguenti passino senza errori:
+Ensure all checks pass locally before opening a PR:
 
 ```bash
-# Controllo tipi TypeScript
+# TypeScript type check
 npm run lint
 
-# Suite completa di test unitari, DOM e native bridge
+# Full unit, DOM, and native bridge test suite
 npm test
 
-# Build di produzione Web + PWA
+# Production Web + PWA build
 npm run build
 ```
 
-Se la modifica riguarda il codice web, plugin nativi o la configurazione mobile, sincronizza anche il progetto Android:
+If your changes affect web code, native plugins, or mobile configuration, also sync the Android Capacitor project:
 
 ```bash
 npm run cap:sync
@@ -42,9 +42,9 @@ npm run cap:sync
 
 ---
 
-## Convenzioni del Progetto
+## Project Conventions
 
-- **Codice & Identificatori**: nomi di file, simboli, tipi e commenti tecnici in inglese; tutte le etichette UI e i messaggi utente devono essere centralizzati in `src/utils/i18n.ts` sia in **Italiano (`it`)** sia in **Inglese (`en`)**.
-- **Doppio Tema**: ogni componente grafico deve mantenere contrasto adeguato sia in **Dark High-Tech** sia in **Light Kinetic** (usando token Tailwind con varianti `dark:`).
-- **Privacy Local-First**: non introdurre telemetria, SDK di tracciamento o chiamate di rete non necessarie.
-- **Test**: ogni bug risolto o nuova funzionalità deve includere test mirati nella cartella `src/test/`.
+- **Code & Localization**: keep source identifiers and technical comments in English; place all user-facing strings in `src/utils/i18n.ts` with complete **English (`en`)** and **Italian (`it`)** translations.
+- **Dual Themes**: verify adequate WCAG AA contrast in both **Dark High-Tech** and **Light Kinetic** modes using Tailwind `dark:` variants.
+- **Local-First Privacy**: do not introduce telemetry, tracking SDKs, or unnecessary network calls.
+- **Tests**: include targeted regression tests under `src/test/` for every bug fix or new feature.
