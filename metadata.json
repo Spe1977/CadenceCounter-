@@ -1,0 +1,6 @@
+{
+  "name": "Cadence Counter",
+  "description": "Precision high-tech local counter and habit cadence tracker with Dual High-Tech/Light Kinetic themes and zero cloud tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

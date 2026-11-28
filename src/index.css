@@ -1,0 +1,238 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-cyber-bg: #040810;
+  --color-cyber-card: #08101e;
+  --color-cyber-surface: #0c1626;
+  --color-neon-cyan: #00f2fe;
+  --color-neon-green: #00ffa3;
+  --color-neon-blue: #3b82f6;
+  --color-neon-purple: #bf5af2;
+  --color-neon-red: #ff385c;
+}
+
+@layer base {
+  html,
+  body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark body {
+    background-color: #030711;
+    color: #dee5f2;
+  }
+
+  html:not(.dark) body {
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+}
+
+.cyber-grid-dark {
+  background-color: #030711;
+  background-image:
+    linear-gradient(to right, rgba(0, 210, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 210, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.cyber-grid-light {
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.cyber-dots-dark {
+  background-color: #090d16;
+  background-image: radial-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.cyber-dots-light {
+  background-color: #f8fafc;
+  background-image: radial-gradient(rgba(2, 132, 199, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.hud-scanner {
+  animation: scanSweep 4s linear infinite;
+  will-change: transform;
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-scanner,
+  .animate-ping {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.glow-cyan-card {
+  box-shadow:
+    0 0 16px -2px rgba(0, 242, 254, 0.15),
+    inset 0 0 12px -2px rgba(0, 242, 254, 0.05);
+}
+
+.glow-emerald-card {
+  box-shadow:
+    0 0 16px -2px rgba(0, 255, 163, 0.13),
+    inset 0 0 12px -2px rgba(0, 255, 163, 0.04);
+}
+
+.glow-blue-card {
+  box-shadow:
+    0 0 16px -2px rgba(79, 140, 255, 0.14),
+    inset 0 0 12px -2px rgba(79, 140, 255, 0.04);
+}
+
+.glow-purple-card {
+  box-shadow:
+    0 0 16px -2px rgba(191, 90, 242, 0.14),
+    inset 0 0 12px -2px rgba(191, 90, 242, 0.04);
+}
+
+.glow-amber-card {
+  box-shadow:
+    0 0 16px -2px rgba(251, 191, 36, 0.14),
+    inset 0 0 12px -2px rgba(251, 191, 36, 0.04);
+}
+
+.glow-orange-card {
+  box-shadow:
+    0 0 16px -2px rgba(255, 138, 61, 0.14),
+    inset 0 0 12px -2px rgba(255, 138, 61, 0.04);
+}
+
+.glow-rose-card {
+  box-shadow:
+    0 0 16px -2px rgba(255, 92, 138, 0.14),
+    inset 0 0 12px -2px rgba(255, 92, 138, 0.04);
+}
+
+.glow-fuchsia-card {
+  box-shadow:
+    0 0 16px -2px rgba(240, 107, 255, 0.14),
+    inset 0 0 12px -2px rgba(240, 107, 255, 0.04);
+}
+
+.glow-cyan-btn {
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.45);
+}
+
+.neon-glow-cta {
+  box-shadow:
+    0 0 20px -2px rgba(0, 240, 255, 0.45),
+    inset 0 0 12px rgba(0, 240, 255, 0.25);
+}
+
+.neon-glow-red {
+  box-shadow: 0 0 18px rgba(255, 56, 92, 0.28);
+}
+
+.glow-cyan-text {
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.55);
+}
+
+.glow-green-text {
+  text-shadow: 0 0 10px rgba(0, 255, 163, 0.55);
+}
+
+.glow-blue-text {
+  text-shadow: 0 0 10px rgba(79, 140, 255, 0.55);
+}
+
+.glow-purple-text {
+  text-shadow: 0 0 10px rgba(191, 90, 242, 0.55);
+}
+
+.glow-amber-text {
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+}
+
+.glow-orange-text {
+  text-shadow: 0 0 10px rgba(255, 138, 61, 0.52);
+}
+
+.glow-rose-text {
+  text-shadow: 0 0 10px rgba(255, 92, 138, 0.52);
+}
+
+.glow-fuchsia-text {
+  text-shadow: 0 0 10px rgba(240, 107, 255, 0.52);
+}
+
+.glow-cyan-light {
+  text-shadow: 0 0 12px rgba(2, 132, 199, 0.24);
+}
+
+.glow-emerald-light {
+  text-shadow: 0 0 12px rgba(5, 150, 105, 0.24);
+}
+
+.glow-blue-light {
+  text-shadow: 0 0 12px rgba(37, 99, 235, 0.24);
+}
+
+.glow-purple-light {
+  text-shadow: 0 0 12px rgba(147, 51, 234, 0.24);
+}
+
+.glow-amber-light {
+  text-shadow: 0 0 12px rgba(217, 119, 6, 0.22);
+}
+
+.glow-orange-light {
+  text-shadow: 0 0 12px rgba(234, 88, 12, 0.22);
+}
+
+.glow-rose-light {
+  text-shadow: 0 0 12px rgba(225, 29, 72, 0.22);
+}
+
+.glow-fuchsia-light {
+  text-shadow: 0 0 12px rgba(192, 38, 211, 0.22);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}

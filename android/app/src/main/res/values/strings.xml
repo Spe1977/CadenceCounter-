@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Cadence Counter</string>
+    <string name="title_activity_main">Cadence Counter</string>
+    <string name="package_name">app.cadence.counter</string>
+    <string name="custom_url_scheme">app.cadence.counter</string>
+</resources>

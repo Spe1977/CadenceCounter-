@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cadence - Contatori Attivi</title>
+<!-- Tailwind CSS CDN with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyberDark: '#040810',
+            cardBg: '#09101d',
+            neonCyan: '#00f2fe',
+            neonCyanGlow: 'rgba(0, 242, 254, 0.35)',
+            neonGreen: '#00ffa3',
+            neonGreenGlow: 'rgba(0, 255, 163, 0.3)',
+            neonBlue: '#3b82f6',
+            neonPurple: '#bf5af2',
+            gridColor: 'rgba(0, 180, 255, 0.045)',
+          },
+          fontFamily: {
+            mono: ['SF Mono', 'ui-monospace', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom CSS Styling -->
+<style data-purpose="cyber-grid-background">
+    /* High-tech cybernetic blueprint background grid */
+    .cyber-grid-pattern {
+      background-color: #030711;
+      background-image: 
+        linear-gradient(to right, rgba(0, 210, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 210, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+<style data-purpose="glow-and-neon-effects">
+    /* Neon glow highlights and precision borders */
+    .glow-cyan-card {
+      box-shadow: 0 0 16px -2px rgba(0, 242, 254, 0.15), inset 0 0 12px -2px rgba(0, 242, 254, 0.05);
+    }
+    .glow-cyan-btn {
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.45);
+    }
+    .glow-cyan-text {
+      text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+    }
+    .glow-green-text {
+      text-shadow: 0 0 10px rgba(0, 255, 163, 0.6);
+    }
+    .glow-blue-text {
+      text-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+    }
+    .glow-purple-text {
+      text-shadow: 0 0 10px rgba(191, 90, 242, 0.6);
+    }
+    /* Hide scrollbar for category pills bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<!-- END: Custom CSS Styling -->
+</head>
+<body class="bg-black flex justify-center items-center min-h-screen antialiased text-white font-sans p-0 sm:p-4">
+<!-- Mobile Screen Container (Standard 390px Mobile Viewport) -->
+<div class="w-full max-w-[390px] min-h-[844px] cyber-grid-pattern border border-slate-800/80 rounded-[32px] overflow-hidden flex flex-col relative shadow-2xl" data-purpose="mobile-viewport">
+<!-- BEGIN: TopAppBar -->
+<header class="pt-6 pb-4 px-5 flex items-center justify-between z-10" data-purpose="top-header">
+<!-- App Brand: Logo Icon + Two-line Title -->
+<div class="flex items-center space-x-3.5">
+<!-- Equalizer icon in rounded cyan container -->
+<div class="w-10 h-10 rounded-xl border border-cyan-400/50 bg-[#061524] flex items-center justify-center shadow-[0_0_12px_rgba(0,242,254,0.2)]">
+<svg class="w-5 h-5 text-neonCyan" fill="currentColor" viewbox="0 0 24 24">
+<rect height="10" rx="1.5" width="3.5" x="3" y="10"></rect>
+<rect height="16" rx="1.5" width="3.5" x="10.2" y="4"></rect>
+<rect height="12" rx="1.5" width="3.5" x="17.5" y="8"></rect>
+</svg>
+</div>
+<!-- Typography: CADENCE / COUNTER -->
+<div class="flex flex-col">
+<span class="text-base font-extrabold tracking-wider text-white leading-none">CADENCE</span>
+<span class="text-[11px] font-bold tracking-widest text-neonCyan uppercase mt-1 leading-none">COUNTER</span>
+</div>
+</div>
+<!-- Controls: Language Switcher and Settings Gear -->
+<div class="flex items-center space-x-3">
+<!-- IT / EN Pill Switch -->
+<div class="flex items-center border border-slate-700/80 rounded-lg overflow-hidden bg-[#07101b] p-0.5">
+<span class="px-2.5 py-1 text-xs font-bold bg-neonCyan text-black rounded-md tracking-wider">IT</span>
+<span class="px-2.5 py-1 text-xs font-semibold text-slate-400 tracking-wider">EN</span>
+</div>
+<!-- Settings Precision Gear -->
+<button aria-label="Impostazioni" class="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-700/80 bg-[#07101b] text-slate-200 hover:text-white transition" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</header>
+<!-- END: TopAppBar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 overflow-y-auto px-4 pb-24 pt-1 space-y-4 no-scrollbar" data-purpose="active-counters-list">
+<!-- Section Title & Global Status -->
+<section class="flex items-center justify-between pt-1" data-purpose="header-section">
+<div>
+<h1 class="text-xl font-bold tracking-tight text-white leading-tight">Contatori Attivi</h1>
+<p class="text-xs font-mono text-slate-400 mt-0.5 tracking-wide">4 attivi • <span class="text-neonCyan">88% completato</span></p>
+</div>
+<!-- Filter & Sorting Icon Buttons -->
+<div class="flex items-center space-x-1.5 bg-[#09121f] border border-cyan-950/60 rounded-xl p-1">
+<button aria-label="Filtra contatori" class="p-1.5 rounded-lg bg-cyan-950/30 text-neonCyan hover:bg-cyan-900/40" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Ordina contatori" class="p-1.5 rounded-lg text-slate-400 hover:text-white" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</section>
+<!-- Category Filter Pills -->
+<nav class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-0.5 text-xs font-medium" data-purpose="category-pills">
+<button class="flex-shrink-0 flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full border border-cyan-400/60 bg-cyan-950/40 text-cyan-200" type="button">
+<span class="w-2 h-2 rounded-full bg-neonCyan shadow-[0_0_6px_#00f2fe]"></span>
+<span>Tutti (4)</span>
+</button>
+<button class="flex-shrink-0 px-3 py-1.5 rounded-full border border-slate-800 bg-[#09101d] text-slate-400 hover:border-slate-700" type="button">Idratazione</button>
+<button class="flex-shrink-0 px-3 py-1.5 rounded-full border border-slate-800 bg-[#09101d] text-slate-400 hover:border-slate-700" type="button">Lettura</button>
+<button class="flex-shrink-0 px-3 py-1.5 rounded-full border border-slate-800 bg-[#09101d] text-slate-400 hover:border-slate-700" type="button">Fitness</button>
+<button class="flex-shrink-0 px-3 py-1.5 rounded-full border border-slate-800 bg-[#09101d] text-slate-400 hover:border-slate-700" type="button">Mindfulness</button>
+</nav>
+<!-- Counter Card 1: IDRATAZIONE -->
+<article class="rounded-2xl border border-cyan-500/25 bg-[#08101e]/90 p-4 space-y-3 relative overflow-hidden glow-cyan-card backdrop-blur-sm" data-purpose="counter-card">
+<!-- Header: Category tag + More action -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-neonCyan shadow-[0_0_8px_#00f2fe]"></span>
+<span class="text-[10px] font-mono font-bold tracking-widest text-neonCyan uppercase">IDRATAZIONE</span>
+</div>
+<button aria-label="Opzioni contatore" class="text-slate-500 hover:text-slate-300" type="button">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<circle cx="12" cy="5" r="1.75"></circle>
+<circle cx="12" cy="12" r="1.75"></circle>
+<circle cx="12" cy="19" r="1.75"></circle>
+</svg>
+</button>
+</div>
+<!-- Info and Digits Row -->
+<div class="flex items-end justify-between">
+<div>
+<h2 class="text-base font-semibold text-white">Bicchieri d’acqua</h2>
+<p class="text-xs text-slate-400 mt-0.5 font-mono">250ml • Obiettivo: 8</p>
+</div>
+<div class="font-mono text-right flex items-baseline">
+<span class="text-3xl font-extrabold text-neonCyan tracking-tight glow-cyan-text">07</span>
+<span class="text-slate-500 text-sm font-semibold ml-1.5">/ 08</span>
+</div>
+</div>
+<!-- Progress Bar (87.5%) -->
+<div class="w-full h-1.5 bg-slate-800/80 rounded-full overflow-hidden">
+<div class="h-full bg-neonCyan rounded-full shadow-[0_0_8px_#00f2fe]" style="width: 87.5%"></div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center space-x-2.5 pt-1">
+<button aria-label="Diminuisci bicchieri" class="w-12 h-10 flex items-center justify-center rounded-xl border border-slate-700/80 bg-[#0c1626] text-slate-300 hover:bg-[#132239] transition" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path d="M20 12H4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+<button class="flex-1 h-10 flex items-center justify-center rounded-xl border border-neonCyan/70 bg-cyan-950/20 text-neonCyan text-xs font-mono font-bold tracking-wider hover:bg-cyan-900/30 transition shadow-[0_0_12px_rgba(0,242,254,0.15)]" type="button">
+            +  +1 BICCHIERE
+          </button>
+</div>
+</article>
+<!-- Counter Card 2: LETTURA -->
+<article class="rounded-2xl border border-emerald-500/25 bg-[#08101e]/90 p-4 space-y-3 relative overflow-hidden backdrop-blur-sm" data-purpose="counter-card">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-neonGreen shadow-[0_0_8px_#00ffa3]"></span>
+<span class="text-[10px] font-mono font-bold tracking-widest text-neonGreen uppercase">LETTURA</span>
+</div>
+<button aria-label="Opzioni contatore" class="text-slate-500 hover:text-slate-300" type="button">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<circle cx="12" cy="5" r="1.75"></circle>
+<circle cx="12" cy="12" r="1.75"></circle>
+<circle cx="12" cy="19" r="1.75"></circle>
+</svg>
+</button>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<h2 class="text-base font-semibold text-white">Pagine lette oggi</h2>
+<p class="text-xs text-slate-400 mt-0.5 font-mono">Capitolo 4 • Sessione attiva</p>
+</div>
+<div class="font-mono text-right flex items-baseline">
+<span class="text-3xl font-extrabold text-neonGreen tracking-tight glow-green-text">042</span>
+<span class="text-slate-400 text-xs font-medium ml-1">pag</span>
+</div>
+</div>
+<!-- Progress Bar (60%) -->
+<div class="w-full h-1.5 bg-slate-800/80 rounded-full overflow-hidden">
+<div class="h-full bg-neonGreen rounded-full shadow-[0_0_8px_#00ffa3]" style="width: 65%"></div>
+</div>
+<!-- Increment Multi-Buttons Grid -->
+<div class="grid grid-cols-4 gap-2 pt-1 font-mono text-xs">
+<button aria-label="Diminuisci pagine" class="h-10 flex items-center justify-center rounded-xl border border-slate-700/80 bg-[#0c1626] text-slate-300 hover:bg-[#132239]" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path d="M20 12H4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+<button class="h-10 flex items-center justify-center rounded-xl border border-slate-700/80 bg-[#0c1626] text-slate-200 font-semibold hover:bg-[#132239]" type="button">
+            +1
+          </button>
+<button class="h-10 flex items-center justify-center rounded-xl border border-emerald-500/50 bg-emerald-950/30 text-neonGreen font-bold hover:bg-emerald-900/40" type="button">
+            +5
+          </button>
+<button class="h-10 flex items-center justify-center rounded-xl border border-slate-700/80 bg-[#0c1626] text-slate-200 font-semibold hover:bg-[#132239]" type="button">
+            +10
+          </button>
+</div>
+</article>
+<!-- Counter Card 3: FITNESS -->
+<article class="rounded-2xl border border-blue-500/25 bg-[#08101e]/90 p-4 space-y-3 relative overflow-hidden backdrop-blur-sm" data-purpose="counter-card">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-neonBlue shadow-[0_0_8px_#3b82f6]"></span>
+<span class="text-[10px] font-mono font-bold tracking-widest text-neonBlue uppercase">FITNESS</span>
+</div>
+<button aria-label="Opzioni contatore" class="text-slate-500 hover:text-slate-300" type="button">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<circle cx="12" cy="5" r="1.75"></circle>
+<circle cx="12" cy="12" r="1.75"></circle>
+<circle cx="12" cy="19" r="1.75"></circle>
+</svg>
+</button>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<h2 class="text-base font-semibold text-white">Ripetizioni Flessioni</h2>
+<p class="text-xs text-slate-400 mt-0.5 font-mono">Set rapido (+5 reps)</p>
+</div>
+<div class="font-mono text-right flex items-baseline">
+<span class="text-3xl font-extrabold text-blue-400 tracking-tight glow-blue-text">065</span>
+<span class="text-slate-400 text-xs font-medium ml-1">reps</span>
+</div>
+</div>
+<!-- Progress Bar (75%) -->
+<div class="w-full h-1.5 bg-slate-800/80 rounded-full overflow-hidden">
+<div class="h-full bg-blue-500 rounded-full shadow-[0_0_8px_#3b82f6]" style="width: 75%"></div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center space-x-2.5 pt-1">
+<button aria-label="Diminuisci ripetizioni" class="w-12 h-10 flex items-center justify-center rounded-xl border border-slate-700/80 bg-[#0c1626] text-slate-300 hover:bg-[#132239]" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path d="M20 12H4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+<button class="flex-1 h-10 flex items-center justify-center space-x-2 rounded-xl border border-blue-500/50 bg-blue-950/20 text-blue-400 text-xs font-mono font-bold tracking-wider hover:bg-blue-900/30 transition" type="button">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+</svg>
+<span>+5 REPS</span>
+</button>
+</div>
+</article>
+<!-- Counter Card 4: MINDFULNESS -->
+<article class="rounded-2xl border border-purple-500/25 bg-[#08101e]/90 p-4 space-y-3 relative overflow-hidden backdrop-blur-sm" data-purpose="counter-card">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-neonPurple shadow-[0_0_8px_#bf5af2]"></span>
+<span class="text-[10px] font-mono font-bold tracking-widest text-neonPurple uppercase">MINDFULNESS</span>
+</div>
+<button aria-label="Opzioni contatore" class="text-slate-500 hover:text-slate-300" type="button">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<circle cx="12" cy="5" r="1.75"></circle>
+<circle cx="12" cy="12" r="1.75"></circle>
+<circle cx="12" cy="19" r="1.75"></circle>
+</svg>
+</button>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<h2 class="text-base font-semibold text-white">Minuti Respirazione Zen</h2>
+<p class="text-xs text-slate-400 mt-0.5 font-mono">Sessione mattutina attiva</p>
+</div>
+<div class="font-mono text-right flex items-baseline">
+<span class="text-3xl font-extrabold text-neonPurple tracking-tight glow-purple-text">018</span>
+<span class="text-slate-400 text-xs font-medium ml-1">min</span>
+</div>
+</div>
+<!-- Progress Bar (50%) -->
+<div class="w-full h-1.5 bg-slate-800/80 rounded-full overflow-hidden">
+<div class="h-full bg-neonPurple rounded-full shadow-[0_0_8px_#bf5af2]" style="width: 50%"></div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center space-x-2.5 pt-1">
+<button aria-label="Diminuisci minuti" class="w-12 h-10 flex items-center justify-center rounded-xl border border-slate-700/80 bg-[#0c1626] text-slate-300 hover:bg-[#132239]" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path d="M20 12H4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+<button class="flex-1 h-10 flex items-center justify-center space-x-2 rounded-xl border border-purple-500/50 bg-purple-950/20 text-neonPurple text-xs font-mono font-bold tracking-wider hover:bg-purple-900/30 transition" type="button">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<polyline points="12 7 12 12 15 15"></polyline>
+</svg>
+<span>+1 MINUTO</span>
+</button>
+</div>
+</article>
+<!-- Discrete Local Privacy Info Box (Identical structure to SCREEN_26) -->
+<footer class="rounded-2xl border border-cyan-900/30 bg-[#06101d]/60 p-3.5 text-center mt-2 space-y-1" data-purpose="privacy-notice">
+<div class="flex items-center justify-center space-x-1.5 text-cyan-400">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+<path d="M7 11V7a5 5 0 0110 0v4"></path>
+</svg>
+<span class="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-300">CADENCE V1.0 • PRIVACY LOCALE</span>
+</div>
+<p class="text-[10px] text-slate-400 font-sans leading-relaxed px-2">
+          Tutti i dati rimangono salvati esclusivamente sul tuo dispositivo. Nessuna tracciatura cloud.
+        </p>
+</footer>
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: FloatingActionBar -->
+<!-- Floating Action Button for "+ NUOVO" positioned at bottom right as per SCREEN_26 style -->
+<div class="absolute bottom-5 right-5 pointer-events-auto z-20" data-purpose="fab-container">
+<button class="h-11 px-5 rounded-xl bg-neonCyan text-[#030d17] font-mono font-extrabold text-xs tracking-wider flex items-center space-x-1.5 glow-cyan-btn transition-transform active:scale-95 hover:brightness-110" type="button">
+<svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>NUOVO</span>
+</button>
+</div>
+<!-- END: FloatingActionBar -->
+</div>
+</body></html>

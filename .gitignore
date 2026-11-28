@@ -1,0 +1,36 @@
+# Dependencies & build outputs
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+*.tsbuildinfo
+
+# Environment & local secrets (NEVER commit)
+.env*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# AI Studio & automated browser test artifacts
+.aistudio/
+.playwright-cli/
+public/assets/aistudio/
+
+# Android signing keys & local secrets (NEVER commit)
+*.jks
+*.keystore
+*.p12
+*.b64
+keystore.properties
+local.properties
+
+# Temporary or exported Android binaries outside build/
+*.aab
+*.apk

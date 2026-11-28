@@ -1,0 +1,388 @@
+<!DOCTYPE html><html class="h-full dark" lang="it"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="mobile_stack" name="shell-type">
+<title>Cadence // Impostazioni</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#090d16",
+            "surface": "#0e131e",
+            "surface-dim": "#0a0e17",
+            "surface-container-lowest": "#060911",
+            "surface-container-low": "#111724",
+            "surface-container": "#171d2b",
+            "surface-container-high": "#1f2637",
+            "surface-container-highest": "#283042",
+            "surface-variant": "#303541",
+            "outline": "#415159",
+            "outline-variant": "#22313a",
+            "primary": "#00f0ff",
+            "primary-container": "#00474e",
+            "primary-fixed": "#7df4ff",
+            "primary-fixed-dim": "#00dbe9",
+            "on-primary": "#002024",
+            "on-primary-container": "#7df4ff",
+            "secondary": "#c0c1ff",
+            "secondary-container": "#202263",
+            "on-secondary": "#1000a9",
+            "tertiary": "#00ffaa",
+            "tertiary-container": "#003b25",
+            "on-tertiary": "#002213",
+            "on-surface": "#dee5f2",
+            "on-surface-variant": "#8ca3af",
+            "error": "#ff385c",
+            "error-container": "#4a0011",
+            "on-error": "#ffffff",
+            "on-error-container": "#ffb2b9"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "sm": "0.25rem",
+            "md": "0.375rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem"
+          },
+          "spacing": {
+            "margin": "1.25rem",
+            "gutter": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "space-lg": "1.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "mono": ["'JetBrains Mono'", "monospace"],
+            "display": ["'Space Grotesk'", "sans-serif"],
+            "sans": ["'Geist'", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #090d16;
+      }
+      body {
+        overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    ::-webkit-scrollbar { display: none; }
+    
+    .cyber-grid {
+      background-image: radial-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .neon-glow-red {
+      box-shadow: 0 0 18px rgba(255, 56, 92, 0.28);
+    }
+  </style>
+</head>
+<body class="bg-background font-sans text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary selection:text-black">
+<!-- CLEAN TOP HEADER -->
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/85 backdrop-blur-xl border-b border-outline-variant/30">
+  <div class="h-16 px-margin flex items-center justify-between gap-space-sm">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="relative w-8 h-8 rounded-lg bg-surface-container border border-primary-container/40 flex items-center justify-center shadow-[0_0_10px_rgba(0,240,255,0.25)]">
+        <span class="material-symbols-outlined text-primary-container text-[20px]">equalizer</span>
+      </div>
+      <div class="flex flex-col truncate">
+        <span class="font-headline-sm font-bold tracking-widest text-white text-[22px] leading-tight uppercase font-display">CADENCE</span>
+        <span class="font-headline-sm font-semibold tracking-wider text-primary-fixed-dim text-[14px] leading-tight uppercase font-display text-primary">COUNTER</span>
+      </div>
+    </div>
+    <div class="flex items-center shrink-0 gap-3">
+      <div class="flex items-center p-0.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40" id="langSwitch">
+        <button class="px-2 py-0.5 text-xs font-mono rounded bg-primary text-black font-bold shadow-sm transition-all" id="btnLangIT" type="button">IT</button>
+        <button class="px-2 py-0.5 text-xs font-mono rounded text-on-surface-variant hover:text-primary transition-all" id="btnLangEN" type="button">EN</button>
+      </div>
+      <a aria-label="Impostazioni di sistema" class="w-9 h-9 rounded-lg bg-surface-container-low border border-outline-variant/60 flex items-center justify-center text-white transition-colors hover:border-primary/50" href="#"><svg class="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></a>
+    </div>
+  </div>
+</header>
+<!-- MAIN SCROLLABLE CONTENT -->
+<main class="flex-1 w-full pt-24 pb-14 bg-background min-h-screen cyber-grid">
+<div class="flex flex-col w-full max-w-lg mx-auto px-margin pb-safe gap-space-xl select-none"><div class="flex items-center justify-between pt-1 pb-1">
+  <div class="flex items-center gap-2">
+    <button aria-label="Torna indietro" class="w-8 h-8 rounded-lg flex items-center justify-center border border-outline-variant bg-surface-container-low text-primary hover:border-primary/50 hover:bg-primary/10 active:scale-95 transition-all" onclick="history.back()">
+      <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+    </button>
+    <h1 class="font-display font-bold text-lg tracking-tight text-white uppercase">Impostazioni</h1>
+  </div>
+  
+</div>
+<!-- SEZIONE 1: ASPETTO -->
+<section class="flex flex-col gap-3">
+<div class="px-1">
+<h2 class="font-display text-xs tracking-widest text-primary uppercase font-semibold">Aspetto</h2>
+</div>
+<div class="rounded-xl bg-surface-container-low/90 border border-outline-variant/80 p-5 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-display text-base font-medium text-white">Tema Interfaccia</p>
+<p class="font-sans text-sm text-on-surface-variant mt-0.5">Scegli lo stile visivo dell'applicazione</p>
+</div>
+</div>
+<!-- Segmented Switch -->
+<div class="grid grid-cols-2 gap-2.5 p-1.5 bg-surface-container-lowest border border-outline-variant/80 rounded-xl">
+<button class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-primary/15 border border-primary/70 text-primary font-sans text-sm font-medium shadow-[0_0_12px_rgba(0,240,255,0.15)] transition-all">
+<span class="material-symbols-outlined text-[18px]">dark_mode</span>
+<span>Dark High-Tech</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-on-surface-variant hover:text-white font-sans text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-[18px]">light_mode</span>
+<span>Light Kinetic</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SEZIONE 2: CONTROLLI & INTERAZIONE -->
+<section class="flex flex-col gap-3">
+<div class="px-1">
+<h2 class="font-display text-xs tracking-widest text-primary uppercase font-semibold">Controlli &amp; Interazione</h2>
+</div>
+<div class="rounded-xl bg-surface-container-low/90 border border-outline-variant/80 divide-y divide-outline-variant/50 overflow-hidden">
+<!-- Tasti Volume Fisici -->
+<div class="p-5 flex items-center justify-between gap-4 hover:bg-surface-container/40 transition-colors">
+<div class="flex items-center gap-4 min-w-0">
+<div class="w-10 h-10 rounded-lg border border-primary/30 bg-primary/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">volume_up</span>
+</div>
+<div class="min-w-0">
+<p class="font-display text-base font-medium text-white">Tasti Volume Fisici</p>
+<p class="font-sans text-sm text-on-surface-variant mt-0.5 leading-snug">Usa i tasti volume del dispositivo per incrementare o decrementare.</p>
+</div>
+</div>
+<button aria-checked="true" class="w-12 h-6 rounded-full bg-primary/20 border border-primary p-0.5 flex items-center justify-end transition-all duration-200 cursor-pointer shrink-0 shadow-[0_0_10px_rgba(0,240,255,0.25)]" onclick="toggleCyberSwitch(this)">
+<span class="w-4 h-4 rounded-full bg-primary shadow-[0_0_6px_#00f0ff]"></span>
+</button>
+</div>
+<!-- Gesture Swipe -->
+<div class="p-5 flex items-center justify-between gap-4 hover:bg-surface-container/40 transition-colors">
+<div class="flex items-center gap-4 min-w-0">
+<div class="w-10 h-10 rounded-lg border border-primary/30 bg-primary/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">swipe</span>
+</div>
+<div class="min-w-0">
+<p class="font-display text-base font-medium text-white">Gesture Swipe</p>
+<p class="font-sans text-sm text-on-surface-variant mt-0.5 leading-snug">Scorri sullo schermo per conteggi rapidi e fluidi.</p>
+</div>
+</div>
+<button aria-checked="true" class="w-12 h-6 rounded-full bg-primary/20 border border-primary p-0.5 flex items-center justify-end transition-all duration-200 cursor-pointer shrink-0 shadow-[0_0_10px_rgba(0,240,255,0.25)]" onclick="toggleCyberSwitch(this)">
+<span class="w-4 h-4 rounded-full bg-primary shadow-[0_0_6px_#00f0ff]"></span>
+</button>
+</div>
+<!-- Feedback Aptico -->
+<div class="p-5 flex items-center justify-between gap-4 hover:bg-surface-container/40 transition-colors">
+<div class="flex items-center gap-4 min-w-0">
+<div class="w-10 h-10 rounded-lg border border-primary/30 bg-primary/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">vibration</span>
+</div>
+<div class="min-w-0">
+<p class="font-display text-base font-medium text-white">Feedback Aptico</p>
+<p class="font-sans text-sm text-on-surface-variant mt-0.5 leading-snug">Vibrazione leggera ad ogni pressione o scatto del contatore.</p>
+</div>
+</div>
+<button aria-checked="true" class="w-12 h-6 rounded-full bg-primary/20 border border-primary p-0.5 flex items-center justify-end transition-all duration-200 cursor-pointer shrink-0 shadow-[0_0_10px_rgba(0,240,255,0.25)]" onclick="toggleCyberSwitch(this)">
+<span class="w-4 h-4 rounded-full bg-primary shadow-[0_0_6px_#00f0ff]"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- SEZIONE 3: BACKUP & SICUREZZA -->
+<section class="flex flex-col gap-3">
+<div class="px-1">
+<h2 class="font-display text-xs tracking-widest text-primary uppercase font-semibold">Backup &amp; Sicurezza</h2>
+</div>
+<div class="rounded-xl bg-surface-container-low/90 border border-outline-variant/80 p-5 flex flex-col gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-lg border border-primary/30 bg-primary/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">enhanced_encryption</span>
+</div>
+<div>
+<p class="font-display text-base font-medium text-white">Archivio Locale Cifrato</p>
+<p class="font-sans text-sm text-on-surface-variant mt-0.5 leading-relaxed">
+              Salva o ripristina i tuoi dati in sicurezza sul dispositivo senza alcuna trasmissione cloud.
+            </p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-primary text-black font-sans text-sm font-semibold hover:bg-primary-fixed active:scale-[0.98] transition-all shadow-[0_0_16px_rgba(0,240,255,0.22)]" onclick="triggerToast('Backup cifrato esportato con successo')">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span>Esporta Backup Cifrato</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-sans text-sm font-medium hover:border-primary/50 hover:text-primary active:scale-[0.98] transition-all" onclick="triggerToast('Seleziona un file di backup da ripristinare')">
+<span class="material-symbols-outlined text-[18px]">restore_page</span>
+<span>Ripristina Backup</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SEZIONE 4: ZONA PERICOLO -->
+<section class="flex flex-col gap-3">
+<div class="px-1">
+<h2 class="font-display text-xs tracking-widest text-error uppercase font-semibold">Zona Pericolo</h2>
+</div>
+<div class="rounded-xl border border-error/40 bg-[#140a0e]/90 p-5 flex flex-col gap-5">
+<!-- Avviso chiaro di irreversibilità -->
+<div class="flex items-start gap-3 p-3.5 rounded-lg bg-error/10 border border-error/25 text-error">
+<span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5">warning</span>
+<p class="font-sans text-sm leading-snug">
+            Attenzione: le azioni seguenti sono irreversibili e comportano la perdita permanente dei dati selezionati.
+          </p>
+</div>
+<!-- Azione 1: Azzera tutti i contatori -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-error/20">
+<div>
+<p class="font-display text-base font-medium text-white">Azzera tutti i contatori</p>
+<p class="font-sans text-sm text-on-surface-variant mt-0.5">Riporta a zero tutti i valori mantenendo i profili esistenti.</p>
+</div>
+<button class="self-start sm:self-auto shrink-0 py-2.5 px-4 rounded-lg bg-surface-container-high border border-outline-variant hover:border-error/60 text-white font-sans text-sm font-medium active:scale-[0.98] transition-all" onclick="showConfirmDialog('Azzera tutti i contatori', 'Tutti i valori verranno riportati a zero. I profili e le etichette rimarranno invariati.', 'Azzera contatori', false)">
+            Azzera tutti
+          </button>
+</div>
+<!-- Azione 2: Elimina tutto -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<p class="font-display text-base font-medium text-error">Elimina tutto</p>
+<p class="font-sans text-sm text-on-surface-variant mt-0.5">Cancella definitivamente tutti i contatori, la cronologia e le impostazioni.</p>
+</div>
+<button class="self-start sm:self-auto shrink-0 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-error text-white font-sans text-sm font-semibold neon-glow-red hover:bg-[#e0264a] active:scale-[0.98] transition-all" onclick="showConfirmDialog('Elimina tutto', 'Questa azione è irreversibile: tutti i contatori, i dati e le impostazioni locali verranno eliminati definitivamente.', 'Elimina tutto', true)">
+<span class="material-symbols-outlined text-[18px]">delete_forever</span>
+<span>Elimina tutto</span>
+</button>
+</div>
+</div>
+</section>
+<!-- FOOTER PULITO -->
+<div class="mt-4 flex flex-col items-center justify-center text-center p-3.5 rounded-xl border border-cyan-950/60 bg-[#0d1527]/80 backdrop-blur-sm">
+  <div class="flex items-center gap-1.5 mb-1">
+    <span class="material-symbols-outlined text-[15px] text-primary">lock</span>
+    <span class="font-mono text-[11px] text-primary tracking-wider uppercase font-semibold">CADENCE V1.0 • PRIVACY LOCALE</span>
+  </div>
+  <p class="font-sans text-xs text-on-surface-variant leading-relaxed">
+    Tutti i dati rimangono salvati esclusivamente sul tuo dispositivo. Nessuna tracciatura cloud.
+  </p>
+</div>
+</div>
+<!-- MODAL CONFIRMATION SHEET -->
+<div class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" id="confirmSheet">
+<div class="w-full max-w-md bg-surface-container-low border border-outline-variant rounded-t-2xl sm:rounded-2xl p-6 flex flex-col gap-4 shadow-2xl">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-3">
+<div class="flex items-center gap-2.5 text-white font-display text-base font-semibold">
+<span class="material-symbols-outlined text-[20px] text-primary">verified_user</span>
+<span id="modalTitle">Conferma operazione</span>
+</div>
+<button class="text-on-surface-variant hover:text-white transition-colors" onclick="closeConfirmDialog()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<p class="font-sans text-sm text-on-surface-variant leading-relaxed" id="modalDesc">
+        Sei sicuro di voler procedere con l'operazione?
+      </p>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant text-white font-sans text-sm font-medium hover:bg-surface-container active:scale-95 transition-all" onclick="closeConfirmDialog()" type="button">
+          Annulla
+        </button>
+<button class="px-4 py-2.5 rounded-lg bg-error text-white font-sans text-sm font-semibold neon-glow-red active:scale-95 transition-all" id="modalActionBtn" onclick="executeDangerAction()" type="button">
+          Conferma
+        </button>
+</div>
+</div>
+</div>
+<!-- FLOATING TOAST -->
+<div class="hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 bg-surface-container-highest border border-primary/60 text-white rounded-lg font-sans text-sm shadow-[0_0_20px_rgba(0,240,255,0.25)] items-center gap-2.5 max-w-[90%] select-none" id="toastNotification">
+<span class="inline-block w-2 h-2 rounded-full bg-primary shrink-0"></span>
+<span id="toastMsg">Operazione eseguita</span>
+</div>
+</main>
+<script>
+    function toggleCyberSwitch(btn) {
+      const isChecked = btn.getAttribute('aria-checked') === 'true';
+      const newState = !isChecked;
+      btn.setAttribute('aria-checked', newState);
+
+      if (newState) {
+        btn.className = 'w-12 h-6 rounded-full bg-primary/20 border border-primary p-0.5 flex items-center justify-end transition-all duration-200 cursor-pointer shrink-0 shadow-[0_0_10px_rgba(0,240,255,0.25)]';
+        btn.innerHTML = `<span class="w-4 h-4 rounded-full bg-primary shadow-[0_0_6px_#00f0ff]"></span>`;
+      } else {
+        btn.className = 'w-12 h-6 rounded-full bg-surface-container-high border border-outline p-0.5 flex items-center justify-start transition-all duration-200 cursor-pointer shrink-0';
+        btn.innerHTML = `<span class="w-4 h-4 rounded-full bg-outline"></span>`;
+      }
+    }
+
+    let currentDangerCallback = null;
+
+    function showConfirmDialog(title, desc, buttonText, isDestructive = false) {
+      const sheet = document.getElementById('confirmSheet');
+      const titleEl = document.getElementById('modalTitle');
+      const descEl = document.getElementById('modalDesc');
+      const actionBtn = document.getElementById('modalActionBtn');
+
+      titleEl.textContent = title;
+      descEl.textContent = desc;
+      actionBtn.textContent = buttonText;
+
+      if (isDestructive) {
+        actionBtn.className = 'px-4 py-2.5 rounded-lg bg-error text-white font-sans text-sm font-semibold neon-glow-red active:scale-95 transition-all';
+      } else {
+        actionBtn.className = 'px-4 py-2.5 rounded-lg bg-primary text-black font-sans text-sm font-semibold shadow-[0_0_12px_rgba(0,240,255,0.3)] active:scale-95 transition-all';
+      }
+
+      currentDangerCallback = () => {
+        triggerToast(`${buttonText} completato`);
+      };
+
+      sheet.classList.remove('hidden');
+    }
+
+    function closeConfirmDialog() {
+      const sheet = document.getElementById('confirmSheet');
+      sheet.classList.add('hidden');
+      currentDangerCallback = null;
+    }
+
+    function executeDangerAction() {
+      if (currentDangerCallback) {
+        currentDangerCallback();
+      }
+      closeConfirmDialog();
+    }
+
+    let toastTimer = null;
+    function triggerToast(text) {
+      const toast = document.getElementById('toastNotification');
+      const msg = document.getElementById('toastMsg');
+      msg.textContent = text;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+  </script>
+
+
+</body></html>
