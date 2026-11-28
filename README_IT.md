@@ -38,7 +38,7 @@ Progettata con estetica *Architectural Tech Minimalism*, offre due temi completi
 
 | Area | Tecnologie |
 | --- | --- |
-| Frontend | React 19, TypeScript, Vite 8, Tailwind CSS 4, Lucide Icons |
+| Frontend | React 19, TypeScript, Vite 8, Tailwind CSS 4, Icone SVG personalizzate |
 | PWA | `vite-plugin-pwa` (Workbox Service Worker + Web App Manifest) |
 | Native Android | Capacitor 8 (`@capacitor/android`, `@capacitor/app`, `@capacitor/haptics`, `@capacitor/status-bar`) + plugin nativo Java `CadenceVolumeKeysPlugin` |
 | Sicurezza & Crypto | Web Crypto API (`AES-GCM` 256-bit + `PBKDF2-SHA256`), Android `allowBackup=false`, `usesCleartextTraffic=false`, minificazione R8 |
@@ -49,7 +49,7 @@ Progettata con estetica *Architectural Tech Minimalism*, offre due temi completi
 ## Avvio Rapido in Locale
 
 ### Prerequisiti
-- **Node.js 22+** (e `npm`)
+- **Node.js 24 LTS** (Node.js 22+ supportato) con `npm`
 - Per compilare l'app Android: **JDK 21** e **Android Studio** con Android SDK 36
 
 ### Installazione e sviluppo Web / PWA
